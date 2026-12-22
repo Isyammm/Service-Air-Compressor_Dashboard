@@ -1982,3 +1982,165 @@
     width: 100%;
   }
 }
+
+
+/* === HISTORICAL DATA: 1-LAYAR CONTROL-ROOM DESKTOP === */
+@media (min-width: 1200px) {
+  .hd-page {
+    gap: 10px !important;
+  }
+
+  .hd-steps {
+    padding: 6px !important;
+    gap: 8px !important;
+    border-radius: 11px;
+  }
+
+  .hd-steps > * {
+    padding: 8px 12px !important;
+    min-height: 36px !important;
+    font-size: 12px;
+  }
+
+  .hd-card {
+    border-radius: 12px;
+  }
+
+  .hd-card-header {
+    padding: 12px 18px !important;
+  }
+
+  .hd-card-header h2,
+  .hd-card-header h3 {
+    font-size: 16px !important;
+    margin: 2px 0 !important;
+  }
+
+  .hd-card-body {
+    padding: 14px 18px !important;
+    gap: 12px !important;
+  }
+
+  .hd-dropzone {
+    padding: 20px 18px !important;
+    min-height: 135px !important;
+    gap: 8px !important;
+  }
+
+  .hd-upload-icon {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .hd-date-field {
+    padding: 12px 16px !important;
+    border-radius: 10px;
+  }
+
+  .hd-actions {
+    padding-top: 4px !important;
+    margin-top: 4px !important;
+  }
+}
+
+
+/* === TAB IMPOR / EKSPOR & PANEL EKSPOR DATA === */
+.hd-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  width: fit-content;
+  border-radius: 10px;
+  background: rgba(13, 22, 36, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.hd-mode-tab {
+  min-height: 34px;
+  padding: 6px 16px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #93acc6;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.hd-mode-tab:hover {
+  color: #e2e8f0;
+}
+
+.hd-mode-tab.is-active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+
+.hd-export-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 2fr) minmax(150px, 1fr) minmax(150px, 1fr);
+  gap: 12px;
+}
+
+.hd-export-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #9fb7d0;
+}
+
+.hd-export-field select,
+.hd-export-field input {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #354c66;
+  background: #101d30;
+  color: #f1f5f9;
+  font: inherit;
+  color-scheme: dark;
+  box-sizing: border-box;
+}
+
+.hd-export-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hd-export-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(9, 16, 28, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.hd-export-meta span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7f9bb6;
+}
+
+.hd-export-meta strong {
+  font-size: 13px;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .hd-export-grid {
+    grid-template-columns: 1fr;
+  }
+  .hd-export-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

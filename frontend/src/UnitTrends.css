@@ -768,3 +768,168 @@ section.sac-trends summary:focus-visible {
     transition: none;
   }
 }
+
+/* === PROCESS & TRENDS: UNIFIED ALIGNMENT AXIS & WIDESCREEN 1-LAYAR (DESKTOP ONLY) === */
+@media (min-width: 1200px) {
+  /* Satu kontainer dengan padding seragam & flex column gap agar semua elemen sejajar 1 garis kiri-kanan */
+  .sac-trends {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 14px 18px 14px !important;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: linear-gradient(180deg, rgba(16, 27, 43, 0.94), rgba(11, 20, 33, 0.97));
+    box-shadow: 0 8px 28px rgba(2, 8, 18, 0.35);
+  }
+
+  /* Semua blok anak nol-kan margin luar & padding kiri-kanan agar tepi kiri-kanan 100% lurus sejajar */
+  .sac-trends > .panel-header {
+    margin: 0 !important;
+    padding: 0 0 10px 0 !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    align-items: center !important;
+  }
+
+  .sac-trends > .panel-header h2,
+  .sac-trends > .panel-header h3 {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+
+  .sac-trends > .panel-header p {
+    font-size: 11px !important;
+    margin: 3px 0 0 !important;
+    color: #84a0bc;
+  }
+
+  .sac-trends > .history-toolbar {
+    margin: 0 !important;
+    padding: 6px 0 2px !important;
+    gap: 10px 14px !important;
+    align-items: flex-end !important;
+  }
+
+  .sac-trends > .history-toolbar > label {
+    gap: 5px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    color: #9bb3cb;
+  }
+
+  .sac-trends > .history-toolbar select,
+  .sac-trends > .history-toolbar input {
+    height: 34px !important;
+    min-height: 34px !important;
+    font-size: 12px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Tinggi outer pill 1H/6H/24H/7D tepat 34px, sejajar garis atas & bawah dengan Kompresor & Tanggal */
+  .sac-trends .trend-range-tabs {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 3px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+  }
+
+  .sac-trends .trend-range-tabs button {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 11px !important;
+    font-size: 11.5px !important;
+    line-height: 1 !important;
+    border-radius: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .sac-trends > p.muted {
+    margin: 0 !important;
+    padding: 0 0 2px !important;
+    font-size: 11px !important;
+    color: #7c96b2;
+  }
+
+  .sac-trends > .trend-picker {
+    margin: 0 !important;
+    border-radius: 10px !important;
+  }
+
+  .sac-trends > .trend-picker > summary {
+    min-height: 36px !important;
+    padding: 7px 14px !important;
+    font-size: 12px !important;
+  }
+
+  .sac-trends > .trend-legend {
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 6px !important;
+  }
+
+  .sac-trends > .trend-legend > button {
+    min-height: 28px !important;
+    padding: 4px 11px !important;
+    font-size: 11px !important;
+    border-radius: 7px !important;
+  }
+
+  .sac-trends .sac-chart {
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(9, 16, 28, 0.72);
+  }
+
+  .sac-chart .sac-chart__header {
+    padding: 8px 14px !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  }
+
+  .sac-chart .sac-chart__header strong {
+    font-size: 13px;
+    color: #f8fafc;
+  }
+
+  .sac-chart .sac-chart__header span {
+    font-size: 10.5px;
+    color: #84a0bc;
+  }
+
+  .sac-chart .sac-chart__actions button {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+
+  .sac-chart .sac-chart__plot {
+    padding: 4px 8px 0 !important;
+  }
+
+  .sac-chart .sac-chart__plot > svg {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .sac-chart .sac-chart__footer {
+    padding: 4px 14px 8px !important;
+    font-size: 10.5px;
+    color: #7c96b2;
+  }
+}

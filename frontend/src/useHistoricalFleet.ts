@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Compressor, CompressorStatus } from './compressorTypes'
+import { evaluateCompressorStatus } from './compressorStatus'
 import { ACTIVE_UNIT_NUMBERS } from './fleetConfig'
 import {
   getInstrumentMeta,
@@ -294,7 +295,7 @@ function identifyUnit(tags: string[]): number | null {
   const ids = new Set<number>()
 
   for (const tag of tags) {
-    const match = /^U-SAC(\d+)-/i.exec(tag.trim())
+    const match = /^U-SAC(?:-CENTAC)?(\d+)-/i.exec(tag.trim())
     if (match) ids.add(Number(match[1]))
   }
 
@@ -329,15 +330,20 @@ function mapSample(
   const unit = emptyUnit(number)
   unit.sourceTime = sample.sourceTime
 
-  const prefix = new RegExp(`^U-SAC${number}-`, 'i')
+  const prefix = new RegExp(`^U-SAC(?:-CENTAC)?${number}-`, 'i')
 
-  const parameters: DynamicParameter[] = tags.map((rawTag, index) => {
-    const tag = rawTag.trim()
+  const seenDisplayTags = new Set<string>()
+  const parameters: DynamicParameter[] = []
+  for (let index = 0; index < tags.length; index += 1) {
+    const tag = tags[index].trim()
+    const tagKey = tag.toUpperCase()
+    if (seenDisplayTags.has(tagKey)) continue
+    seenDisplayTags.add(tagKey)
     const suffix = tag.replace(prefix, '').toUpperCase()
     const info = getInstrumentMeta(tag, catalog)
     const raw = sample.values[index]
 
-    return {
+    parameters.push({
       ...info,
       tag,
       suffix,
@@ -347,8 +353,8 @@ function mapSample(
         raw > -9000
           ? raw
           : null,
-    }
-  })
+    })
+  }
 
   unit.customParameters =
     number === 2 || number === 14
@@ -379,6 +385,11 @@ function mapSample(
     unit[field] = bySuffix.get(suffix)?.value ?? null
   }
 
+  const statusReading = evaluateCompressorStatus(number, {
+    tags,
+    values: sample.values,
+  })
+  unit.status = statusReading.status
   unit.acquisitionActive = parameters.some((p) => p.value !== null)
   return unit
 }
@@ -552,20 +563,33 @@ export function useHistoricalFleet(
           (entry) => Boolean(entry.error),
         )
 
-        for (const candidate of candidates) {
-          const history = candidate.history
-          if (!history) continue
+        const matched = candidates
+          .map((candidate) => {
+            const history = candidate.history
+            if (!history) return null
+            const sample = history.data.find(
+              (row) => row.sourceTime === sourceTime,
+            )
+            if (!sample) return null
+            return { candidate, history, sample }
+          })
+          .filter((item): item is NonNullable<typeof item> => item !== null)
 
-          const sample = history.data.find(
-            (row) => row.sourceTime === sourceTime,
-          )
-
-          if (!sample) continue
+        if (matched.length > 0) {
+          const mergedTags = matched.flatMap((m) => m.history.tags)
+          const mergedValues = matched.flatMap((m) => m.sample.values)
+          const primary = matched[0]
+          const fileNames = [...new Set(matched.map((m) => m.candidate.item.fileName))]
 
           return {
-            ...mapSample(number, history.tags, sample, pims.catalog),
-            sourceFile: candidate.item.fileName,
-            importId: candidate.item.id,
+            ...mapSample(
+              number,
+              mergedTags,
+              { sourceTime, values: mergedValues },
+              pims.catalog,
+            ),
+            sourceFile: fileNames.join(' + '),
+            importId: primary.candidate.item.id,
             issue: partialFailure
               ? 'Sebagian impor unit gagal dimuat.'
               : undefined,

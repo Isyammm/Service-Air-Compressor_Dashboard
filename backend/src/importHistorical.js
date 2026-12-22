@@ -10,7 +10,7 @@ dotenv.config({
   quiet: true,
 })
 
-const TAG_PATTERN = /^U-SAC(\d+)-[A-Z0-9_ /-]+$/i
+const TAG_PATTERN = /^U-SAC(?:-CENTAC)?(\d+)-[A-Z0-9_ /-]+$/i
 
 function pad2(value) {
   return String(value).padStart(2, '0')

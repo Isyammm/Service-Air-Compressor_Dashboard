@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import HistoricalExportPanel from './HistoricalExportPanel'
 import './HistoricalData.css'
 
 const API = (
@@ -13,7 +14,7 @@ type Preview = {
   rowCount: number
   firstTime: string
   lastTime: string
-  tags: string[]
+  tags: string[] 
 }
 
 type Prepared = {
@@ -318,6 +319,7 @@ export default function HistoricalData({
 }: {
   onImported?: () => void
 }) {
+  const [tab, setTab] = useState<'import' | 'export'>('import')
   const [files, setFiles] = useState<File[]>([])
   const [order, setOrder] = useState<Order>('mdy')
   const [prepared, setPrepared] =
@@ -466,6 +468,31 @@ export default function HistoricalData({
 
   return (
     <div className="hd-page" aria-busy={!!busy}>
+      <div className="hd-mode-tabs" role="tablist" aria-label="Kelola data historis">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'import'}
+          className={`hd-mode-tab ${tab === 'import' ? 'is-active' : ''}`}
+          onClick={() => setTab('import')}
+        >
+          Impor Data
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'export'}
+          className={`hd-mode-tab ${tab === 'export' ? 'is-active' : ''}`}
+          onClick={() => setTab('export')}
+        >
+          Ekspor Data (CSV)
+        </button>
+      </div>
+
+      {tab === 'export' ? (
+        <HistoricalExportPanel />
+      ) : (
+        <>
       <ol className="hd-steps" aria-label="Tahapan impor">
         {[
           'Pilih file',
@@ -583,7 +610,7 @@ export default function HistoricalData({
               </span>
 
               <small>
-                CSV atau XLS tabel HTML hasil ekspor Centac
+                CSV atau XLS
               </small>
             </label>
 
@@ -868,6 +895,8 @@ export default function HistoricalData({
             </div>
           </div>
         </section>
+      )}
+        </>
       )}
     </div>
   )

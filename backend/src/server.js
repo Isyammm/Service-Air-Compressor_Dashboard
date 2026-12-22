@@ -6,6 +6,7 @@ import { registerApiDocs } from './apiDocs.js'
 import importRoutes from './importRoutes.js'
 import catalogRoutes from './catalogRoutes.js'
 import trendRoutes from './trendRoutes.js'
+import exportRoutes from './exportRoutes.js'
 
 const app = express()
 
@@ -34,6 +35,7 @@ app.use(
       return callback(new Error('Origin tidak diizinkan'))
     },
     methods: ['GET', 'POST'],
+    exposedHeaders: ['Content-Disposition'],
   }),
 )
 
@@ -41,6 +43,7 @@ app.get('/api/live/snapshot', liveSnapshot)
 app.use('/api/imports', importRoutes)
 app.use('/api/catalog', catalogRoutes)
 app.use('/api/trends', trendRoutes)
+app.use('/api/history', exportRoutes)
 
 app.get('/', (_req, res) => {
   res.json({

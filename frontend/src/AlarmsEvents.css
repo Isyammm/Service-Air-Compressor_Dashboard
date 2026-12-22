@@ -29,3 +29,126 @@
 .alarm-search button{flex-shrink:0}
 .alarm-page .alarm-empty button{margin-left:12px}
 #alarm-search-help{font-size:12px;margin:10px 0;color:#9db4cb}
+
+/* === ALARMS & EVENTS: 1-LAYAR CONTROL-ROOM DESKTOP === */
+@media (min-width: 1200px) {
+  .alarm-page {
+    padding: 14px 18px;
+    border-radius: 14px;
+  }
+
+  .alarm-page > header {
+    margin-bottom: 8px;
+  }
+
+  .alarm-eyebrow {
+    margin-bottom: 4px;
+    font-size: 9.5px;
+  }
+
+  .alarm-page h2 {
+    font-size: 18px;
+    margin: 0 0 3px;
+  }
+
+  .alarm-page h3 {
+    font-size: 14px;
+    margin: 12px 0 4px;
+  }
+
+  .alarm-page p {
+    font-size: 11.5px;
+    line-height: 1.45;
+    margin: 0 0 6px;
+  }
+
+  .alarm-controls {
+    padding: 10px 14px;
+    margin: 8px 0;
+    gap: 8px 12px;
+    border-radius: 10px;
+  }
+
+  .alarm-controls label,
+  .alarm-select {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .alarm-controls input,
+  .alarm-controls select,
+  .alarm-controls button,
+  .alarm-page .alarm-select-trigger {
+    min-height: 34px;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+    box-sizing: border-box;
+  }
+
+  .alarm-metrics {
+    gap: 10px;
+    margin: 10px 0 8px;
+  }
+
+  .alarm-page .alarm-metric {
+    min-height: 76px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
+
+  .alarm-page .alarm-metric:hover {
+    transform: translateY(-2px);
+  }
+
+  .alarm-metric span {
+    font-size: 11.5px;
+  }
+
+  .alarm-metric strong {
+    font-size: 22px;
+    margin: 4px 0;
+  }
+
+  .alarm-metric small {
+    font-size: 10px;
+  }
+
+  #alarm-search-help {
+    font-size: 11px;
+    margin: 4px 0;
+  }
+
+  .alarm-coverage {
+    margin: 6px 0 8px;
+    font-size: 11.5px;
+  }
+
+  /* Scroll internal yang rapi jika baris alarm banyak agar 1 layar utama tidak terpotong */
+  .alarm-table {
+    max-height: clamp(140px, 23vh, 230px);
+    overflow-y: auto;
+    border-radius: 10px;
+  }
+
+  .alarm-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #1d2e43;
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .alarm-table td {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .alarm-page .alarm-empty {
+    padding: 12px 14px;
+    margin: 8px;
+    font-size: 12px;
+  }
+}

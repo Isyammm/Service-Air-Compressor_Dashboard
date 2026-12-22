@@ -2,6 +2,7 @@ import AlarmSelect from './AlarmSelect';
 import AlarmsEvents from './AlarmsEvents';
 import LiveTrends from './LiveTrends';
 import { useLiveFleet } from './useLiveFleet';
+import { useDemoFleet } from './useDemoFleet';
 import { useEffect, useState } from 'react';
 import HistoricalData from './HistoricalData';
 import UnitTrends from './UnitTrends';
@@ -13,7 +14,7 @@ import type { DynamicParameter, FleetStatus, FleetUnit, } from './useHistoricalF
 import valeLogo from './assets/vale-logo.png';
 import './App.css';
 import './HistoricalFleet.css';
-type DataMode = 'historical' | 'live';
+type DataMode = 'historical' | 'live' | 'demo';
 type SystemMetric = 'flow' | 'pressure' | 'dewPoint';
 const menus = [
     'Compressor Overview',
@@ -180,14 +181,17 @@ export default function App() {
     const [clock, setClock] = useState(() => new Date());
     const [systemRefreshKey, setSystemRefreshKey] = useState(0);
     const historicalMode = mode === 'historical';
+    const demoMode = mode === 'demo';
     const live = useLiveFleet(mode === 'live');
+    const demo = useDemoFleet(demoMode);
     const history = useHistoricalFleet(historicalMode, day, time);
     const systemHistory = useSystemHistory(historicalMode, day, time, systemRefreshKey);
     const historyBusy = historicalMode && (history.loading || systemHistory.loading);
     const compressors: FleetUnit[] = (historicalMode
         ? history.compressors
-        :
-            live.units).filter((unit) => isActiveUnit(unit.id));
+        : demoMode
+            ? demo.units
+            : live.units).filter((unit) => isActiveUnit(unit.id));
     const counts = {
         Running: compressors.filter((u) => u.status === 'Running').length,
         Standby: compressors.filter((u) => u.status === 'Standby').length,
@@ -195,7 +199,6 @@ export default function App() {
         Trip: compressors.filter((u) => u.status === 'Trip').length,
         Unknown: compressors.filter((u) => u.status === 'Unknown').length,
     };
-    const availableUnits = compressors.filter((unit) => Boolean(unit.sourceTime)).length;
     const selectedUnit = compressors.find((unit) => unit.id === selectedUnitId) ?? null;
     const visibleCompressors = compressors.filter((unit) => {
         const matchesStatus = fleetFilter === 'All' || unit.status === fleetFilter;
@@ -206,14 +209,14 @@ export default function App() {
     });
     const modeLabel = historicalMode
         ? 'HISTORICAL'
-        : `LIVE · ${live.connection.toUpperCase()}`;
+        : demoMode
+            ? 'DEMO · SIMULASI'
+            : `LIVE · ${live.connection.toUpperCase()}`;
     const sourceDescription = historicalMode
         ? 'Historical'
-        : live.message;
-    const displayedTime = historicalMode
-        ? history.sourceTime
-        :
-            live.units.map(unit => unit.sourceTime).filter(Boolean).sort().at(-1) ?? '—';
+        : demoMode
+            ? demo.message
+            : live.message;
     useEffect(() => {
         const timer = window.setInterval(() => {
             setClock(new Date());
@@ -225,6 +228,8 @@ export default function App() {
         setSystemRefreshKey((value) => value + 1);
     }
     function systemDescription(metric: SystemMetric) {
+        if (demoMode)
+            return `Demo (Simulasi) · ${formatTime(Date.parse(demo.system.sourceTime))} WITA`;
         if (mode === 'live')
             return live.system ? `Live · ${live.system.sourceTime}` : 'Menunggu parameter sistem Live';
         if (systemHistory.loading) {
@@ -243,6 +248,8 @@ export default function App() {
         return `Historical · ${systemHistory.sourceTime}`;
     }
     function systemValue(metric: SystemMetric) {
+        if (demoMode)
+            return formatReading(demo.system[metric]);
         if (mode === 'live')
             return formatReading(live.system?.[metric] ?? null);
         if (!historicalMode ||
@@ -296,11 +303,16 @@ export default function App() {
     ];
     function changeMode(value: string) {
         if (value !== 'historical' &&
-            value !== 'live') {
+            value !== 'live' &&
+            value !== 'demo') {
             return;
         }
         setMode(value);
         setFleetFilter('All');
+    }
+    function openUnitDetail(id: string) {
+        setSelectedUnitId(id);
+        setActiveMenu(menus[1]);
     }
     function openTrends(id: string, suffix = '') {
         setSelectedUnitId(id);
@@ -308,6 +320,8 @@ export default function App() {
         setActiveMenu(menus[2]);
     }
     function unitSourceLabel(unit: FleetUnit) {
+        if (demoMode)
+            return unit.sourceTime ? `Demo · ${formatTime(Date.parse(unit.sourceTime))} WITA` : 'Mode Demo (Simulasi)';
         if (mode === 'live')
             return unit.sourceTime ? `Live · ${unit.sourceTime}` : unit.issue ?? 'Menunggu data Live';
         if (historicalMode) {
@@ -376,14 +390,6 @@ export default function App() {
           </div>
         </div>
 
-        <div className="department">
-          <span className="eyebrow">PT VALE INDONESIA</span>
-          <p>
-            Energy &amp; Logistics
-            <br />
-            Department
-          </p>
-        </div>
 
         <span className="eyebrow navigation-label">
           OPERATIONS WORKSPACE
@@ -396,37 +402,9 @@ export default function App() {
             </button>))}
         </nav>
 
-        <div className="sidebar-summary">
-          <div className="sidebar-summary-header">
-            <span className="eyebrow">COMPRESSOR RUNNING</span>
-            <span className="fleet-live-pill">{modeLabel}</span>
-          </div>
-
-          <div className="fleet-count">
-            <strong>
-              {(counts.Unknown < TOTAL_UNITS) ? counts.Running : '—'}
-            </strong>
-            <small> / {TOTAL_UNITS} Units Running</small>
-          </div>
-
-          <div className="fleet-bar">
-            {statuses.map((status) => (<div key={status} className={`fleet-bar-seg seg-${status.toLowerCase()}`} style={{
-                width: `${(counts[status] / TOTAL_UNITS) * 100}%`,
-            }}/>))}
-          </div>
-
-          <div className="fleet-status-chips">
-            {statuses.map((status) => (<span key={status} className={`chip-item chip-${status.toLowerCase()}`}>
-                <span className={`dot dot-${status.toLowerCase()}`}/>
-                {' '}{counts[status]} {status}
-              </span>))}
-          </div>
-
-          {historicalMode && (<p className="fleet-history-note">
-              {history.loading
-                ? 'Memuat sampel historis…'
-                : `${availableUnits}/${TOTAL_UNITS} unit memiliki sampel`}
-            </p>)}
+        <div className="department sidebar-footer-dept">
+          <span className="eyebrow">PT. VALE INDONESIA</span>
+          <strong>ENERGY &amp; LOGISTICS DEPARTMENT</strong>
         </div>
       </aside>
 
@@ -442,9 +420,6 @@ export default function App() {
               Service Air Compressor Online Dashboard Monitoring System
             </h1>
 
-            <p className="breadcrumb">
-              UTILITY SYSTEMS / SERVICE AIR / OPERATIONS MONITORING
-            </p>
           </div>
 
           <div className="clock-card" aria-label="Jam komputer dalam WITA">
@@ -473,7 +448,7 @@ export default function App() {
           {!historicalMode && (<div className="connection-status" role="status">
             <span className={`status-dot ${historicalMode
                 ? 'history-dot'
-                : 'live-dot'}`} style={{backgroundColor: live.connection === 'connected' ? '#10b981' : live.connection === 'partial' || live.connection === 'stale' ? '#f59e0b' : '#94a3b8'}} aria-hidden="true"/>
+                : 'live-dot'}`} style={{backgroundColor: demoMode ? '#38bdf8' : live.connection === 'connected' ? '#10b981' : live.connection === 'partial' || live.connection === 'stale' ? '#f59e0b' : '#94a3b8'}} aria-hidden="true"/>
             <span>{sourceDescription}</span>
           </div>)}
 
@@ -482,6 +457,7 @@ export default function App() {
             <select id="data-source-mode" className="history-select" value={mode} onChange={(event) => changeMode(event.target.value)}>
               <option value="historical">Historical</option>
               <option value="live">Live</option>
+              <option value="demo">Demo (Simulasi)</option>
             </select>
           </div>
         </div>
@@ -576,8 +552,9 @@ export default function App() {
                     <p className="panel-subtitle">
                       {historicalMode
                 ? `HISTORICAL · ${history.sourceTime}`
-                :
-                    live.message}
+                : demoMode
+                    ? demo.message
+                    : live.message}
                     </p>
                   </div>
 
@@ -606,15 +583,12 @@ export default function App() {
                 {visibleCompressors.length ? (<div className="compressor-grid">
                     {visibleCompressors.map((unit) => {
                     const highlights = highlightsFor(unit);
-                    return (<button key={unit.id} type="button" className={`compressor-card compressor-link compressor-${unit.status.toLowerCase()}`} onClick={() => openTrends(unit.id)} aria-label={`Lihat tren ${unit.id}`}>
+                    return (<button key={unit.id} type="button" className={`compressor-card compressor-link compressor-${unit.status.toLowerCase()}`} onClick={() => openUnitDetail(unit.id)} aria-label={`Lihat detail ${unit.id}`}>
                           <div className="compressor-heading">
                             <div className="compressor-name-wrap">
                               <strong className="compressor-name">
                                 {unit.id}
                               </strong>
-                              <span className="compressor-type-badge">
-                                CENTAC
-                              </span>
                             </div>
 
                             <StatusBadge status={unit.status}/>
@@ -643,7 +617,7 @@ export default function App() {
                           </div>
 
                           <div className="card-footer-action">
-                            <span>Lihat tren unit</span>
+                            <span>Lihat detail unit</span>
                             <span aria-hidden="true">→</span>
                           </div>
                         </button>);
@@ -654,9 +628,6 @@ export default function App() {
                   </div>)}
               </section>
 
-              <p className="overview-note">
-                Waktu sumber: {displayedTime} · Klik kartu untuk membuka tren.
-              </p>
             </>)}
 
           {activeMenu === menus[1] && (<>
@@ -719,7 +690,7 @@ export default function App() {
                     ? selectedUnit.sourceFile
                         ? `${selectedUnit.sourceFile} · Impor #${selectedUnit.importId}`
                         : '—'
-                    : 'API Live · melalui backend'}
+                    : demoMode ? 'Simulasi lokal · Mode Demo (bukan data aktual)' : 'API Live · melalui backend'}
                         </dd>
                       </div>
 
@@ -765,7 +736,7 @@ export default function App() {
                                 </span>
                               </div>
 
-                              <ParameterAlarm parameter={parameter} enabled={historicalMode}/>
+                              <ParameterAlarm parameter={parameter} enabled={historicalMode || selectedUnit.acquisitionActive}/>
 
                               <div className="telemetry-footer-status">
                                 <span>
@@ -794,7 +765,7 @@ export default function App() {
                     <p>
                       {historicalMode
                     ? 'Nilai mengikuti data sumber. Satuan mengikuti metadata yang tersedia. Status mesin tidak disimpulkan dari nilai suhu atau arus.'
-                    : 'Status operasi mengikuti adapter sumber. Ambang parameter Live belum diaktifkan.'}
+                    : demoMode ? 'Data simulasi lokal untuk demonstrasi fitur monitoring, status, alarm, dan tren.' : 'Status operasi mengikuti adapter sumber. Evaluasi ambang mengikuti profil unit yang tersedia.'}
                     </p>
 
                     {selectedUnit.issue && (<p>{selectedUnit.issue}</p>)}
@@ -802,12 +773,12 @@ export default function App() {
                 </>) : (<EmptyPanel title="Data unit belum tersedia" message="Pilih unit yang tersedia untuk membuka detail."/>)}
             </>)}
 
-          {activeMenu === menus[2] && (mode === 'live' ? (<LiveTrends units={live.units} initialTag={trendTag} history={live.history} unitId={selectedUnitId} onUnitChange={setSelectedUnitId} message={live.message}/>) : (<UnitTrends mode={historicalMode ? 'historical' : 'live'} unitId={selectedUnitId} initialTag={trendTag} day={day} imports={history.imports} loading={historicalMode && history.loading} error={historicalMode ? history.error : ''} onUnitChange={(id) => {
+          {activeMenu === menus[2] && (mode === 'live' || mode === 'demo' ? (<LiveTrends units={demoMode ? demo.units : live.units} initialTag={trendTag} history={demoMode ? demo.history : live.history} unitId={selectedUnitId} onUnitChange={setSelectedUnitId} message={demoMode ? demo.message : live.message}/>) : (<UnitTrends mode={historicalMode ? 'historical' : 'live'} unitId={selectedUnitId} initialTag={trendTag} day={day} imports={history.imports} loading={historicalMode && history.loading} error={historicalMode ? history.error : ''} onUnitChange={(id) => {
                 setSelectedUnitId(id);
                 setTrendTag('');
             }} onDetail={() => setActiveMenu(menus[1])}/>))}
 
-          <AlarmsEvents units={compressors} mode={mode} visible={activeMenu === menus[3]} loading={historicalMode && history.loading} error={historicalMode ? history.error : ''} onTrend={openTrends} day={day} time={time} onDay={setDay} onTime={setTime} onRefresh={refreshAllHistory}/>
+          <AlarmsEvents units={compressors} mode={historicalMode ? 'historical' : 'live'} visible={activeMenu === menus[3]} loading={historicalMode && history.loading} error={historicalMode ? history.error : ''} onTrend={openTrends} day={day} time={time} onDay={setDay} onTime={setTime} onRefresh={refreshAllHistory}/>
 
           {activeMenu === menus[4] && (<HistoricalData onImported={() => {
                 setMode('historical');

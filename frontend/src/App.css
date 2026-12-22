@@ -2885,3 +2885,947 @@ select option {
   .compressor-grid { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
   .compressor-grid .compressor-card { min-height: 0; }
 }
+
+/* === CONTROL-ROOM OVERVIEW POLISH (1 LAYAR, HIERARKI TAJAM, PROPORSIONAL - DESKTOP ONLY) === */
+@media (min-width: 1200px) {
+  /* Sidebar proporsional & tenang */
+  .dashboard:has(.compressor-grid) .sidebar {
+    padding: 16px 14px;
+    gap: 12px;
+    border-right: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .dashboard:has(.compressor-grid) .sidebar .department {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(15, 25, 41, 0.65);
+  }
+
+  /* Topbar bernapas rapi (tidak mepet tepi atas) */
+  .main:has(.compressor-grid) .topbar {
+    padding: 10px 22px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .main:has(.compressor-grid) .plant-tag {
+    margin-bottom: 3px;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .main:has(.compressor-grid) .topbar h1 {
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .main:has(.compressor-grid) .breadcrumb {
+    margin-top: 2px;
+    font-size: 9.5px;
+    opacity: 0.72;
+  }
+
+  .main:has(.compressor-grid) .clock-card {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(14, 24, 39, 0.8);
+  }
+
+  .main:has(.compressor-grid) .clock-time {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .main:has(.compressor-grid) .statusbar {
+    padding: 5px 22px;
+    min-height: 34px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  }
+
+  .main:has(.compressor-grid) .mode-control select {
+    min-height: 28px;
+    padding: 2px 10px;
+    font-size: 11.5px;
+    border-radius: 7px;
+  }
+
+  /* Ruang utama Overview */
+  .content:has(.compressor-grid) {
+    padding: 10px 22px 12px;
+  }
+
+  .content:has(.compressor-grid) > .page-heading {
+    margin-bottom: 8px;
+    align-items: center;
+  }
+
+  .content:has(.compressor-grid) > .page-heading h2 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .content:has(.compressor-grid) > .page-heading .mode-badge {
+    padding: 4px 11px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(20, 33, 52, 0.85);
+  }
+
+  /* Toolbar Historical 1 baris, sejajar presisi & permukaan halus */
+  .content:has(.compressor-grid) > .history-controls {
+    padding: 8px 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: linear-gradient(180deg, rgba(19, 31, 49, 0.88), rgba(14, 23, 38, 0.92));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .content:has(.compressor-grid) .history-toolbar {
+    gap: 8px 10px;
+    align-items: flex-end;
+  }
+
+  .content:has(.compressor-grid) .history-toolbar > label,
+  .content:has(.compressor-grid) .history-toolbar > .alarm-select {
+    gap: 4px;
+    font-size: 10.5px;
+    line-height: 1.15;
+    color: #9bb3cb;
+  }
+
+  .content:has(.compressor-grid) .history-toolbar input,
+  .content:has(.compressor-grid) .history-toolbar select,
+  .content:has(.compressor-grid) .history-toolbar > button,
+  .content:has(.compressor-grid) .history-toolbar .alarm-select-trigger {
+    height: 32px;
+    min-height: 32px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 11.5px;
+    border-radius: 7px;
+    box-sizing: border-box;
+  }
+
+  .content:has(.compressor-grid) .history-help {
+    margin: 0;
+    font-size: 11px;
+    color: #89a2bc;
+  }
+
+  /* 4 Kartu KPI atas: kontras jelas & bersih */
+  .content:has(.compressor-grid) .metrics {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .content:has(.compressor-grid) .metric-card {
+    min-height: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: linear-gradient(180deg, rgba(21, 34, 53, 0.92), rgba(14, 24, 39, 0.95));
+    box-shadow: 0 4px 16px rgba(2, 8, 18, 0.28);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .content:has(.compressor-grid) .metric-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(148, 163, 184, 0.3);
+    box-shadow: 0 8px 22px rgba(2, 8, 18, 0.38);
+  }
+
+  .content:has(.compressor-grid) .kpi-header h3 {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #c5d6e8;
+  }
+
+  .content:has(.compressor-grid) .kpi-icon-wrap {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+
+  .content:has(.compressor-grid) .kpi-reading {
+    margin: 4px 0 2px;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .content:has(.compressor-grid) .kpi-reading strong {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .content:has(.compressor-grid) .kpi-unit {
+    font-size: 10.5px;
+    color: #8fb0cc;
+  }
+
+  .content:has(.compressor-grid) .kpi-desc {
+    font-size: 10.5px;
+    color: #7f9bb6;
+    margin: 0;
+  }
+
+  /* Panel utama 13 unit */
+  .content:has(.compressor-grid) > .panel {
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    background: linear-gradient(180deg, rgba(16, 27, 43, 0.92), rgba(11, 20, 33, 0.96));
+    box-shadow: 0 8px 28px rgba(2, 8, 18, 0.35);
+  }
+
+  .content:has(.compressor-grid) .fleet-panel-header {
+    padding: 10px 14px;
+    gap: 8px 14px;
+    align-items: center;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .content:has(.compressor-grid) .fleet-panel-header h3 {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .content:has(.compressor-grid) .panel-subtitle {
+    font-size: 10.5px;
+    color: #7f9bb6;
+    margin-top: 2px;
+  }
+
+  .content:has(.compressor-grid) .fleet-filter-pills {
+    gap: 6px;
+  }
+
+  .content:has(.compressor-grid) .fleet-filter-pills .fleet-pill {
+    min-height: 28px;
+    padding: 4px 10px;
+    font-size: 10.5px;
+    border-radius: 999px;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .content:has(.compressor-grid) .fleet-filter-pills .fleet-pill:hover {
+    transform: translateY(-1px);
+  }
+
+  .content:has(.compressor-grid) .fleet-search-wrap input,
+  .content:has(.compressor-grid) .fleet-search-wrap input:focus {
+    min-height: 28px;
+    height: 28px;
+    width: 180px;
+    font-size: 11px;
+    border-radius: 8px;
+  }
+
+  /* Grid 5 kolom seimbang: kartu lebih bernapas & kontras angka jauh lebih tajam */
+  .content:has(.compressor-grid) .compressor-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    padding: 11px 14px 12px;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .compressor-card {
+    padding: 10px 12px 9px;
+    min-height: 0;
+    border-radius: 11px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: linear-gradient(180deg, rgba(23, 37, 57, 0.92), rgba(16, 27, 43, 0.96));
+    box-shadow: 0 3px 10px rgba(2, 8, 18, 0.24);
+    overflow: hidden;
+    transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 170ms ease,
+                box-shadow 190ms ease;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .compressor-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(103, 232, 249, 0.38);
+    box-shadow: 0 10px 24px rgba(2, 8, 18, 0.44);
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .compressor-heading {
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .compressor-name-wrap {
+    min-width: 0;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .compressor-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #f8fafc;
+    white-space: nowrap;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .compressor-type-badge {
+    font-size: 8.5px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .equipment-status {
+    font-size: 9.5px;
+    min-height: 21px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .acquisition-label {
+    font-size: 9.5px;
+    line-height: 1.25;
+    color: #7c96b2;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 3 Kotak nilai di dalam kartu: lebih dalam, bersih, angka langsung menonjol */
+  .content:has(.compressor-grid) .compressor-grid .card-values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 7px;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .val-box {
+    min-width: 0;
+    min-height: 44px;
+    padding: 5px 7px;
+    border-radius: 7px;
+    background: rgba(9, 16, 28, 0.62);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .val-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .val-label {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #8fa9c4;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .val-unit {
+    font-size: 8.5px;
+    font-weight: 500;
+    color: #67b7d1;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .val-number {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #f8fafc;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Footer aksi kartu: halus, menyala saat hover */
+  .content:has(.compressor-grid) .compressor-grid .card-footer-action {
+    margin-top: 7px;
+    padding-top: 5px;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    font-size: 10px;
+    color: #7c97b3;
+    line-height: 1.2;
+    transition: color 160ms ease;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .compressor-card:hover .card-footer-action {
+    color: #5eead4;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .card-footer-action span:last-child {
+    display: inline-block;
+    transition: transform 160ms ease;
+  }
+
+  .content:has(.compressor-grid) .compressor-grid .compressor-card:hover .card-footer-action span:last-child {
+    transform: translateX(3px);
+  }
+
+  .content:has(.compressor-grid) .overview-note {
+    margin: 7px 2px 0;
+    font-size: 10.5px;
+    color: #7c96b2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content:has(.compressor-grid) .metric-card,
+  .content:has(.compressor-grid) .compressor-grid .compressor-card,
+  .content:has(.compressor-grid) .compressor-grid .card-footer-action,
+  .content:has(.compressor-grid) .compressor-grid .card-footer-action span:last-child,
+  .content:has(.compressor-grid) .fleet-filter-pills .fleet-pill {
+    transition: none !important;
+  }
+}
+
+
+/* === TOPBAR TITLE & BREADCRUMB POLISH === */
+.topbar-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.topbar-title-wrap .plant-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #34d399;
+}
+
+.topbar-title-wrap h1 {
+  margin: 0;
+  color: #f8fafc;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.topbar-title-wrap .breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 1;
+}
+
+.topbar-title-wrap .crumb {
+  color: #8aa4bf;
+  transition: color 150ms ease;
+}
+
+.topbar-title-wrap .crumb-sep {
+  color: rgba(148, 163, 184, 0.38);
+  font-weight: 400;
+  user-select: none;
+}
+
+.topbar-title-wrap .crumb-active {
+  color: #6ee7b7;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  letter-spacing: 0.07em;
+}
+
+
+/* === KONSISTENSI 1-LAYAR DESKTOP UNTUK SEMUA HALAMAN (UNIT COMPRESSOR, TRENDS, ALARMS, HISTORICAL) === */
+@media (min-width: 1200px) {
+  /* Shell atas seragam & hemat ruang di semua 5 halaman */
+  .main .topbar {
+    padding: 9px 22px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .main .topbar h1 {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .main .clock-card {
+    padding: 5px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(14, 24, 39, 0.8);
+  }
+
+  .main .clock-time {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .main .statusbar {
+    padding: 5px 22px;
+    min-height: 34px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  }
+
+  .main .mode-control select {
+    min-height: 28px;
+    padding: 2px 10px;
+    font-size: 11.5px;
+    border-radius: 7px;
+  }
+
+  .content {
+    padding: 10px 22px 12px;
+  }
+
+  .content > .page-heading {
+    margin-bottom: 8px;
+    align-items: center;
+  }
+
+  .content > .page-heading h2 {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .content > .page-heading .mode-badge {
+    padding: 4px 11px;
+    font-size: 10px;
+    border-radius: 999px;
+  }
+
+  /* Toolbar tanggal ringkas & sejajar di halaman yang memakainya */
+  .content > .history-controls {
+    padding: 7px 14px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: linear-gradient(180deg, rgba(19, 31, 49, 0.88), rgba(14, 23, 38, 0.92));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+  }
+
+  .content .history-toolbar {
+    gap: 6px 10px;
+    align-items: flex-end;
+  }
+
+  .content .history-toolbar > label,
+  .content .history-toolbar > .alarm-select {
+    gap: 3px;
+    font-size: 10.5px;
+    line-height: 1.15;
+    color: #9bb3cb;
+  }
+
+  .content .history-toolbar input,
+  .content .history-toolbar select,
+  .content .history-toolbar > button,
+  .content .history-toolbar .alarm-select-trigger {
+    height: 30px;
+    min-height: 30px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 11.5px;
+    border-radius: 7px;
+    box-sizing: border-box;
+  }
+
+  .content .history-help {
+    margin: 0;
+    font-size: 10.5px;
+    color: #89a2bc;
+  }
+
+  /* Hindari 2 toolbar tanggal pada Process & Trends (UnitTrends sudah punya kontrol rentang sendiri) */
+  .content:has(.sac-trends) > .history-controls {
+    display: none;
+  }
+
+  /* === HALAMAN UNIT COMPRESSOR: COMPACT CONTROL-ROOM === */
+  .unit-nav-bar {
+    padding: 6px 12px;
+    margin-bottom: 8px;
+    gap: 8px 12px;
+    border-radius: 11px;
+  }
+
+  .unit-nav-bar .secondary-button {
+    min-height: 28px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .unit-selector-strip {
+    gap: 5px;
+  }
+
+  .unit-strip-btn {
+    min-height: 28px;
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+
+  .unit-detail-panel {
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+  }
+
+  .unit-detail-heading {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
+  .unit-detail-heading h3 {
+    font-size: 16px;
+    line-height: 1.2;
+    margin: 2px 0 0;
+  }
+
+  .unit-asset-badge {
+    font-size: 9px;
+    padding: 2px 7px;
+  }
+
+  .unit-information {
+    gap: 8px 16px;
+    padding-top: 2px;
+  }
+
+  .unit-information dt,
+  .unit-information span {
+    font-size: 10px;
+  }
+
+  .unit-information dd,
+  .unit-information strong {
+    font-size: 12px;
+  }
+
+  .telemetry-section-header {
+    margin: 8px 0 6px;
+    gap: 8px;
+  }
+
+  .telemetry-section-header h3,
+  .telemetry-section-header h4 {
+    font-size: 13px;
+    margin: 0;
+  }
+
+  .telemetry-metrics-4col {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .telemetry-metrics-4col .metric-card {
+    min-height: 0 !important;
+    padding: 9px 11px !important;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: linear-gradient(180deg, rgba(22, 35, 55, 0.92), rgba(14, 24, 39, 0.96));
+  }
+
+  .telemetry-metrics-4col .metric-tag-code {
+    font-size: 8.5px;
+    padding: 2px 6px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .telemetry-metrics-4col .kpi-header h3 {
+    font-size: 11px;
+    line-height: 1.25;
+    margin: 4px 0 2px;
+  }
+
+  .telemetry-metrics-4col .kpi-reading {
+    margin: 2px 0;
+  }
+
+  .telemetry-metrics-4col .kpi-reading strong {
+    font-size: 18px;
+    line-height: 1.15;
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .telemetry-metrics-4col .kpi-unit {
+    font-size: 10px;
+    color: #67b7d1;
+  }
+}
+
+
+/* === UNIT DETAIL PANEL POLISH === */
+@media (min-width: 1200px) {
+  .unit-detail-panel {
+    padding: 12px 16px !important;
+    margin-bottom: 10px !important;
+    border-radius: 13px !important;
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+    background: linear-gradient(180deg, rgba(18, 30, 48, 0.94), rgba(12, 21, 35, 0.97)) !important;
+    box-shadow: 0 6px 22px rgba(2, 8, 18, 0.32);
+  }
+
+  .unit-detail-heading {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin-bottom: 10px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+  }
+
+  .unit-heading-left {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    min-width: 0;
+  }
+
+  .unit-asset-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 3px 8px !important;
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    border-radius: 6px !important;
+    color: #34d399 !important;
+    background: rgba(16, 185, 129, 0.12) !important;
+    border: 1px solid rgba(16, 185, 129, 0.28) !important;
+  }
+
+  .unit-detail-heading h3 {
+    margin: 0 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.015em !important;
+    color: #f8fafc !important;
+    line-height: 1.25 !important;
+  }
+
+  .unit-heading-left .muted {
+    margin: 0 !important;
+    font-size: 11px !important;
+    color: #84a0bc !important;
+  }
+
+  .unit-information {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .unit-information > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    padding: 8px 12px !important;
+    border-radius: 9px !important;
+    background: rgba(9, 16, 28, 0.56) !important;
+    border: 1px solid rgba(148, 163, 184, 0.12) !important;
+    min-width: 0;
+  }
+
+  .unit-information dt {
+    margin: 0 !important;
+    font-size: 9.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #7e99b5 !important;
+    line-height: 1.2 !important;
+  }
+
+  .unit-information dd {
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #f1f5f9 !important;
+    line-height: 1.3 !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+
+/* === SIDEBAR FOOTER DEPARTMENT (POJOK KIRI BAWAH) === */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .sidebar-footer-dept {
+  margin-top: auto;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 25, 41, 0.68);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sidebar .sidebar-footer-dept .eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #5eead4;
+}
+
+.sidebar .sidebar-footer-dept strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+
+/* === EYE-FRIENDLY INDUSTRIAL STATUS CARDS (HIGH-PERFORMANCE HMI) === */
+/* Semua kartu memakai latar gelap tenang bertint lembut + garis aksen status 3.5px + badge warna resmi
+   sehingga nyaman dipantau lama tanpa silau & kontras angka di .val-box selalu tajam. */
+.compressor-grid .compressor-card.compressor-running {
+  background: linear-gradient(160deg, rgba(16, 185, 129, 0.16) 0%, rgba(12, 24, 35, 0.96) 65%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.36) !important;
+  border-left: 3.5px solid #34d399 !important;
+  color: #f8fafc !important;
+}
+
+.compressor-grid .compressor-card.compressor-standby {
+  background: linear-gradient(160deg, rgba(239, 68, 68, 0.17) 0%, rgba(25, 16, 26, 0.96) 65%) !important;
+  border: 1px solid rgba(248, 113, 113, 0.42) !important;
+  border-left: 3.5px solid #f87171 !important;
+  color: #f8fafc !important;
+}
+
+.compressor-grid .compressor-card.compressor-isolate {
+  background: linear-gradient(160deg, rgba(241, 245, 249, 0.15) 0%, rgba(20, 29, 43, 0.96) 65%) !important;
+  border: 1px solid rgba(248, 250, 252, 0.55) !important;
+  border-left: 3.5px solid #ffffff !important;
+  color: #f8fafc !important;
+}
+
+.compressor-grid .compressor-card.compressor-trip {
+  background: linear-gradient(160deg, rgba(245, 158, 11, 0.22) 0%, rgba(30, 22, 14, 0.96) 65%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.65) !important;
+  border-left: 3.5px solid #fbbf24 !important;
+  color: #f8fafc !important;
+}
+
+.compressor-grid .compressor-card.compressor-unknown {
+  background: linear-gradient(160deg, rgba(148, 163, 184, 0.1) 0%, rgba(15, 25, 40, 0.96) 65%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  border-left: 3.5px solid #64748b !important;
+  color: #f8fafc !important;
+}
+
+/* Pastikan seluruh teks & kotak nilai di SEMUA status (termasuk Trip & Isolate) tetap tajam dan konsisten */
+.compressor-grid .compressor-card :is(.compressor-name, .val-number) {
+  color: #f8fafc !important;
+}
+
+.compressor-grid .compressor-card .acquisition-label {
+  color: #8ea7c2 !important;
+}
+
+.compressor-grid .compressor-card .val-box {
+  background: rgba(8, 15, 27, 0.68) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+
+.compressor-grid .compressor-card .val-label {
+  color: #9bb4ce !important;
+}
+
+.compressor-grid .compressor-card .val-unit {
+  color: #67c8e0 !important;
+}
+
+.compressor-grid .compressor-card .card-footer-action {
+  color: #8ba6c2 !important;
+  border-top-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+/* Badge status berwarna resmi dengan kontras tinggi & elegan */
+.equipment-status.status-running {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1px solid rgba(52, 211, 153, 0.48) !important;
+  color: #6ee7b7 !important;
+}
+.equipment-status.status-running .equipment-dot { background: #34d399 !important; }
+
+.equipment-status.status-standby {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border: 1px solid rgba(248, 113, 113, 0.5) !important;
+  color: #fca5a5 !important;
+}
+.equipment-status.status-standby .equipment-dot { background: #f87171 !important; }
+
+.equipment-status.status-isolate {
+  background: rgba(248, 250, 252, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  color: #ffffff !important;
+}
+.equipment-status.status-isolate .equipment-dot { background: #ffffff !important; }
+
+.equipment-status.status-trip {
+  background: rgba(251, 191, 36, 0.2) !important;
+  border: 1px solid rgba(251, 191, 36, 0.72) !important;
+  color: #fde047 !important;
+}
+.equipment-status.status-trip .equipment-dot { background: #fbbf24 !important; }
+
+.equipment-status.status-unknown {
+  background: rgba(148, 163, 184, 0.14) !important;
+  border: 1px solid rgba(148, 163, 184, 0.34) !important;
+  color: #cbd5e1 !important;
+}
+.equipment-status.status-unknown .equipment-dot { background: #94a3b8 !important; }
